@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skycast – Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <h1>Sky<span>cast</span></h1>
+      <form id="search-form" class="search" autocomplete="off">
+        <input id="city-input" type="text" placeholder="Search city… e.g. Udaipur" required />
+        <button type="submit">Search</button>
+        <button type="button" id="geo-btn" title="Use my location">📍</button>
+      </form>
+      <div class="unit-toggle" id="unit-toggle">
+        <button data-unit="C" class="active">°C</button>
+        <button data-unit="F">°F</button>
+      </div>
+    </header>
+
+    <p id="status" class="status"></p>
+
+    <!-- CURRENT WEATHER -->
+    <section id="current" class="card hero hidden">
+      <div class="hero-main">
+        <div>
+          <h2 id="city-name">–</h2>
+          <p id="local-time" class="muted"></p>
+          <p id="description" class="desc"></p>
+        </div>
+        <div class="temp-wrap">
+          <img id="icon" alt="" />
+          <div class="temp" id="temp">–</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="label">Feels like</span><span class="value" id="feels">–</span></div>
+        <div class="stat"><span class="label">Humidity</span><span class="value" id="humidity">–</span></div>
+        <div class="stat"><span class="label">Wind</span><span class="value" id="wind">–</span></div>
+        <div class="stat"><span class="label">Pressure</span><span class="value" id="pressure">–</span></div>
+        <div class="stat"><span class="label">Visibility</span><span class="value" id="visibility">–</span></div>
+        <div class="stat"><span class="label">Clouds</span><span class="value" id="clouds">–</span></div>
+        <div class="stat"><span class="label">Sunrise</span><span class="value" id="sunrise">–</span></div>
+        <div class="stat"><span class="label">Sunset</span><span class="value" id="sunset">–</span></div>
+      </div>
+    </section>
+
+    <!-- CHART + FORECAST -->
+    <section id="forecast-section" class="grid hidden">
+      <div class="card">
+        <h3>Next 48 hours</h3>
+        <canvas id="chart"></canvas>
+      </div>
+      <div class="card">
+        <h3>5-day forecast</h3>
+        <div id="daily" class="daily"></div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="card">
+      <div class="row-between">
+        <h3>History</h3>
+        <button id="clear-history" class="ghost">Clear</button>
+      </div>
+      <p class="muted small">Recent searches</p>
+      <div id="searches" class="chips"></div>
+      <p class="muted small">Saved readings (stored in your browser)</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time</th><th>City</th><th>Temp</th><th>Humidity</th><th>Wind</th><th>Sky</th></tr>
+          </thead>
+          <tbody id="readings"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
